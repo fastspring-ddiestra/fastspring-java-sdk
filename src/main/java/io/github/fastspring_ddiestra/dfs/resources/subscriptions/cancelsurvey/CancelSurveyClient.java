@@ -8,7 +8,7 @@ import io.github.fastspring_ddiestra.dfs.core.RequestOptions;
 import io.github.fastspring_ddiestra.dfs.core.Suppliers;
 import io.github.fastspring_ddiestra.dfs.resources.subscriptions.cancelsurvey.requests.RetrieveCancelSurveyRequest;
 import io.github.fastspring_ddiestra.dfs.resources.subscriptions.cancelsurvey.response.ResponseClient;
-import io.github.fastspring_ddiestra.dfs.resources.subscriptions.cancelsurvey.types.RetrieveCancelSurveyResponse;
+import io.github.fastspring_ddiestra.dfs.types.CancelSurveyResponse;
 import java.util.function.Supplier;
 
 public class CancelSurveyClient {
@@ -42,7 +42,7 @@ public class CancelSurveyClient {
      * </li>
      * </ul>
      */
-    public RetrieveCancelSurveyResponse retrieve(String subscriptionId) {
+    public CancelSurveyResponse retrieve(String subscriptionId) {
         return this.rawClient.retrieve(subscriptionId).body();
     }
 
@@ -57,7 +57,7 @@ public class CancelSurveyClient {
      * </li>
      * </ul>
      */
-    public RetrieveCancelSurveyResponse retrieve(String subscriptionId, RequestOptions requestOptions) {
+    public CancelSurveyResponse retrieve(String subscriptionId, RequestOptions requestOptions) {
         return this.rawClient.retrieve(subscriptionId, requestOptions).body();
     }
 
@@ -72,7 +72,7 @@ public class CancelSurveyClient {
      * </li>
      * </ul>
      */
-    public RetrieveCancelSurveyResponse retrieve(String subscriptionId, RetrieveCancelSurveyRequest request) {
+    public CancelSurveyResponse retrieve(String subscriptionId, RetrieveCancelSurveyRequest request) {
         return this.rawClient.retrieve(subscriptionId, request).body();
     }
 
@@ -87,7 +87,7 @@ public class CancelSurveyClient {
      * </li>
      * </ul>
      */
-    public RetrieveCancelSurveyResponse retrieve(
+    public CancelSurveyResponse retrieve(
             String subscriptionId, RetrieveCancelSurveyRequest request, RequestOptions requestOptions) {
         return this.rawClient.retrieve(subscriptionId, request, requestOptions).body();
     }

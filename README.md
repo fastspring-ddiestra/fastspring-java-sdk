@@ -1,11 +1,13 @@
 # Fastspring Java Library
 
 [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Fastspring%2FJava)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.fastspring-ddiestra/dfs-sdk)](https://central.sonatype.com/artifact/io.github.fastspring-ddiestra/dfs-sdk)
 
 The Fastspring Java library provides convenient access to the Fastspring APIs from Java.
 
 ## Table of Contents
 
+- [Installation](#installation)
 - [Reference](#reference)
 - [Usage](#usage)
 - [Environments](#environments)
@@ -19,6 +21,30 @@ The Fastspring Java library provides convenient access to the Fastspring APIs fr
   - [Additional Body Properties](#additional-body-properties)
   - [Access Raw Response Data](#access-raw-response-data)
 - [Contributing](#contributing)
+
+## Installation
+
+### Gradle
+
+Add the dependency in your `build.gradle` file:
+
+```groovy
+dependencies {
+  implementation 'io.github.fastspring-ddiestra:dfs-sdk:2.0.0'
+}
+```
+
+### Maven
+
+Add the dependency in your `pom.xml` file:
+
+```xml
+<dependency>
+  <groupId>io.github.fastspring-ddiestra</groupId>
+  <artifactId>dfs-sdk</artifactId>
+  <version>2.0.0</version>
+</dependency>
+```
 
 ## Reference
 

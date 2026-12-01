@@ -9,7 +9,7 @@ import io.github.fastspring_ddiestra.dfs.core.RequestOptions;
 import io.github.fastspring_ddiestra.dfs.core.Suppliers;
 import io.github.fastspring_ddiestra.dfs.resources.subscriptions.cancelsurvey.requests.RetrieveCancelSurveyRequest;
 import io.github.fastspring_ddiestra.dfs.resources.subscriptions.cancelsurvey.response.AsyncResponseClient;
-import io.github.fastspring_ddiestra.dfs.resources.subscriptions.cancelsurvey.types.RetrieveCancelSurveyResponse;
+import io.github.fastspring_ddiestra.dfs.types.CancelSurveyResponse;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
@@ -44,10 +44,10 @@ public class AsyncCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public CompletableFuture<RetrieveCancelSurveyResponse> retrieve(String subscriptionId) {
-        CompletableFuture<DFSClientHttpResponse<RetrieveCancelSurveyResponse>> rawFuture =
+    public CompletableFuture<CancelSurveyResponse> retrieve(String subscriptionId) {
+        CompletableFuture<DFSClientHttpResponse<CancelSurveyResponse>> rawFuture =
                 this.rawClient.retrieve(subscriptionId);
-        CompletableFuture<RetrieveCancelSurveyResponse> future = rawFuture.thenApply(response -> response.body());
+        CompletableFuture<CancelSurveyResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
@@ -67,11 +67,10 @@ public class AsyncCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public CompletableFuture<RetrieveCancelSurveyResponse> retrieve(
-            String subscriptionId, RequestOptions requestOptions) {
-        CompletableFuture<DFSClientHttpResponse<RetrieveCancelSurveyResponse>> rawFuture =
+    public CompletableFuture<CancelSurveyResponse> retrieve(String subscriptionId, RequestOptions requestOptions) {
+        CompletableFuture<DFSClientHttpResponse<CancelSurveyResponse>> rawFuture =
                 this.rawClient.retrieve(subscriptionId, requestOptions);
-        CompletableFuture<RetrieveCancelSurveyResponse> future = rawFuture.thenApply(response -> response.body());
+        CompletableFuture<CancelSurveyResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
@@ -91,11 +90,11 @@ public class AsyncCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public CompletableFuture<RetrieveCancelSurveyResponse> retrieve(
+    public CompletableFuture<CancelSurveyResponse> retrieve(
             String subscriptionId, RetrieveCancelSurveyRequest request) {
-        CompletableFuture<DFSClientHttpResponse<RetrieveCancelSurveyResponse>> rawFuture =
+        CompletableFuture<DFSClientHttpResponse<CancelSurveyResponse>> rawFuture =
                 this.rawClient.retrieve(subscriptionId, request);
-        CompletableFuture<RetrieveCancelSurveyResponse> future = rawFuture.thenApply(response -> response.body());
+        CompletableFuture<CancelSurveyResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);
@@ -115,11 +114,11 @@ public class AsyncCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public CompletableFuture<RetrieveCancelSurveyResponse> retrieve(
+    public CompletableFuture<CancelSurveyResponse> retrieve(
             String subscriptionId, RetrieveCancelSurveyRequest request, RequestOptions requestOptions) {
-        CompletableFuture<DFSClientHttpResponse<RetrieveCancelSurveyResponse>> rawFuture =
+        CompletableFuture<DFSClientHttpResponse<CancelSurveyResponse>> rawFuture =
                 this.rawClient.retrieve(subscriptionId, request, requestOptions);
-        CompletableFuture<RetrieveCancelSurveyResponse> future = rawFuture.thenApply(response -> response.body());
+        CompletableFuture<CancelSurveyResponse> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

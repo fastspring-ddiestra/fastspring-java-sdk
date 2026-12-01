@@ -1,1 +1,3 @@
+rootProject.name = 'dfs-sdk'
+
 include 'sample-app'

@@ -10,6 +10,8 @@ public final class AddCodesSuccessResponseResult {
     public static final AddCodesSuccessResponseResult SUCCESS =
             new AddCodesSuccessResponseResult(Value.SUCCESS, "success");
 
+    public static final AddCodesSuccessResponseResult ERROR = new AddCodesSuccessResponseResult(Value.ERROR, "error");
+
     private final Value value;
 
     private final String string;
@@ -45,6 +47,8 @@ public final class AddCodesSuccessResponseResult {
         switch (value) {
             case SUCCESS:
                 return visitor.visitSuccess();
+            case ERROR:
+                return visitor.visitError();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -56,6 +60,8 @@ public final class AddCodesSuccessResponseResult {
         switch (value) {
             case "success":
                 return SUCCESS;
+            case "error":
+                return ERROR;
             default:
                 return new AddCodesSuccessResponseResult(Value.UNKNOWN, value);
         }
@@ -64,11 +70,15 @@ public final class AddCodesSuccessResponseResult {
     public enum Value {
         SUCCESS,
 
+        ERROR,
+
         UNKNOWN
     }
 
     public interface Visitor<T> {
         T visitSuccess();
+
+        T visitError();
 
         T visitUnknown(String unknownType);
     }

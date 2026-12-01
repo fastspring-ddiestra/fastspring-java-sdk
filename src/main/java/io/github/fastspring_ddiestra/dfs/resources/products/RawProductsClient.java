@@ -22,7 +22,7 @@ import io.github.fastspring_ddiestra.dfs.resources.products.requests.Createoneor
 import io.github.fastspring_ddiestra.dfs.resources.products.requests.DeleteProductsRequest;
 import io.github.fastspring_ddiestra.dfs.resources.products.requests.RetrieveProductsRequest;
 import io.github.fastspring_ddiestra.dfs.resources.products.requests.TaxRequest;
-import io.github.fastspring_ddiestra.dfs.resources.products.types.CreateOrUpdateProductsResponse;
+import io.github.fastspring_ddiestra.dfs.types.CreateOrUpdateProductsResponse;
 import io.github.fastspring_ddiestra.dfs.types.DeleteProductSuccessResponse;
 import io.github.fastspring_ddiestra.dfs.types.GetAllProducts;
 import io.github.fastspring_ddiestra.dfs.types.GetProductsByPth;
@@ -387,11 +387,8 @@ public class RawProductsClient {
      * </ul>
      * <p>Send requests as one or more country/currency groups:</p>
      * <ul>
-     * <li>
-     * <p>U.S. groups: include <code>zip</code> at the <strong>group level</strong> to compute sales tax. If omitted, the response may return <code>taxRate: 0</code> and <code>taxPrice: 0</code>. ZIP is only supported at the group level.</p>
-     * </li>
-     * <li>
-     * <p>Pricing:</p>
+     * <li>U.S. groups: include <code>zip</code> at the <strong>group level</strong> to compute sales tax. If omitted, the response may return <code>taxRate: 0</code> and <code>taxPrice: 0</code>. ZIP is only supported at the group level.</li>
+     * <li>Pricing:
      * <ul>
      * <li>Virtual/non-catalog items: <code>pricing.price</code> is required.</li>
      * <li>Catalog items: if <code>pricing.price</code> (or <code>price</code>) is provided, it overrides the catalog price for the preview.</li>
@@ -411,11 +408,8 @@ public class RawProductsClient {
      * </ul>
      * <p>Send requests as one or more country/currency groups:</p>
      * <ul>
-     * <li>
-     * <p>U.S. groups: include <code>zip</code> at the <strong>group level</strong> to compute sales tax. If omitted, the response may return <code>taxRate: 0</code> and <code>taxPrice: 0</code>. ZIP is only supported at the group level.</p>
-     * </li>
-     * <li>
-     * <p>Pricing:</p>
+     * <li>U.S. groups: include <code>zip</code> at the <strong>group level</strong> to compute sales tax. If omitted, the response may return <code>taxRate: 0</code> and <code>taxPrice: 0</code>. ZIP is only supported at the group level.</li>
+     * <li>Pricing:
      * <ul>
      * <li>Virtual/non-catalog items: <code>pricing.price</code> is required.</li>
      * <li>Catalog items: if <code>pricing.price</code> (or <code>price</code>) is provided, it overrides the catalog price for the preview.</li>

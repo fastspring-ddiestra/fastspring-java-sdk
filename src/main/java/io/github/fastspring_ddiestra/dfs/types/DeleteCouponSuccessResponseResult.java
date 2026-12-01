@@ -10,6 +10,9 @@ public final class DeleteCouponSuccessResponseResult {
     public static final DeleteCouponSuccessResponseResult SUCCESS =
             new DeleteCouponSuccessResponseResult(Value.SUCCESS, "success");
 
+    public static final DeleteCouponSuccessResponseResult ERROR =
+            new DeleteCouponSuccessResponseResult(Value.ERROR, "error");
+
     private final Value value;
 
     private final String string;
@@ -45,6 +48,8 @@ public final class DeleteCouponSuccessResponseResult {
         switch (value) {
             case SUCCESS:
                 return visitor.visitSuccess();
+            case ERROR:
+                return visitor.visitError();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -56,6 +61,8 @@ public final class DeleteCouponSuccessResponseResult {
         switch (value) {
             case "success":
                 return SUCCESS;
+            case "error":
+                return ERROR;
             default:
                 return new DeleteCouponSuccessResponseResult(Value.UNKNOWN, value);
         }
@@ -64,11 +71,15 @@ public final class DeleteCouponSuccessResponseResult {
     public enum Value {
         SUCCESS,
 
+        ERROR,
+
         UNKNOWN
     }
 
     public interface Visitor<T> {
         T visitSuccess();
+
+        T visitError();
 
         T visitUnknown(String unknownType);
     }

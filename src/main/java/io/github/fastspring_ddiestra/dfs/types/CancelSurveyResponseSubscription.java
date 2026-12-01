@@ -18,17 +18,17 @@ import java.util.Objects;
 import java.util.Optional;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = CancelSurveyReasonsResponseSubscription.Builder.class)
-public final class CancelSurveyReasonsResponseSubscription {
+@JsonDeserialize(builder = CancelSurveyResponseSubscription.Builder.class)
+public final class CancelSurveyResponseSubscription {
     private final Optional<String> subscriptionId;
 
-    private final Optional<CancelSurveyReasonsResponseSubscriptionProduct> product;
+    private final Optional<CancelSurveyResponseSubscriptionProduct> product;
 
     private final Map<String, Object> additionalProperties;
 
-    private CancelSurveyReasonsResponseSubscription(
+    private CancelSurveyResponseSubscription(
             Optional<String> subscriptionId,
-            Optional<CancelSurveyReasonsResponseSubscriptionProduct> product,
+            Optional<CancelSurveyResponseSubscriptionProduct> product,
             Map<String, Object> additionalProperties) {
         this.subscriptionId = subscriptionId;
         this.product = product;
@@ -44,15 +44,14 @@ public final class CancelSurveyReasonsResponseSubscription {
     }
 
     @JsonProperty("product")
-    public Optional<CancelSurveyReasonsResponseSubscriptionProduct> getProduct() {
+    public Optional<CancelSurveyResponseSubscriptionProduct> getProduct() {
         return product;
     }
 
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof CancelSurveyReasonsResponseSubscription
-                && equalTo((CancelSurveyReasonsResponseSubscription) other);
+        return other instanceof CancelSurveyResponseSubscription && equalTo((CancelSurveyResponseSubscription) other);
     }
 
     @JsonAnyGetter
@@ -60,7 +59,7 @@ public final class CancelSurveyReasonsResponseSubscription {
         return this.additionalProperties;
     }
 
-    private boolean equalTo(CancelSurveyReasonsResponseSubscription other) {
+    private boolean equalTo(CancelSurveyResponseSubscription other) {
         return subscriptionId.equals(other.subscriptionId) && product.equals(other.product);
     }
 
@@ -82,13 +81,13 @@ public final class CancelSurveyReasonsResponseSubscription {
     public static final class Builder {
         private Optional<String> subscriptionId = Optional.empty();
 
-        private Optional<CancelSurveyReasonsResponseSubscriptionProduct> product = Optional.empty();
+        private Optional<CancelSurveyResponseSubscriptionProduct> product = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
-        public Builder from(CancelSurveyReasonsResponseSubscription other) {
+        public Builder from(CancelSurveyResponseSubscription other) {
             subscriptionId(other.getSubscriptionId());
             product(other.getProduct());
             return this;
@@ -109,18 +108,18 @@ public final class CancelSurveyReasonsResponseSubscription {
         }
 
         @JsonSetter(value = "product", nulls = Nulls.SKIP)
-        public Builder product(Optional<CancelSurveyReasonsResponseSubscriptionProduct> product) {
+        public Builder product(Optional<CancelSurveyResponseSubscriptionProduct> product) {
             this.product = product;
             return this;
         }
 
-        public Builder product(CancelSurveyReasonsResponseSubscriptionProduct product) {
+        public Builder product(CancelSurveyResponseSubscriptionProduct product) {
             this.product = Optional.ofNullable(product);
             return this;
         }
 
-        public CancelSurveyReasonsResponseSubscription build() {
-            return new CancelSurveyReasonsResponseSubscription(subscriptionId, product, additionalProperties);
+        public CancelSurveyResponseSubscription build() {
+            return new CancelSurveyResponseSubscription(subscriptionId, product, additionalProperties);
         }
 
         @JsonAnySetter

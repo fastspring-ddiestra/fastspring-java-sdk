@@ -20,21 +20,21 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = TaxResultItemError.Builder.class)
 public final class TaxResultItemError {
-    private final Optional<TaxResultItemErrorError> error;
+    private final Optional<String> message;
 
     private final Map<String, Object> additionalProperties;
 
-    private TaxResultItemError(Optional<TaxResultItemErrorError> error, Map<String, Object> additionalProperties) {
-        this.error = error;
+    private TaxResultItemError(Optional<String> message, Map<String, Object> additionalProperties) {
+        this.message = message;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return Error payload when previewing the item failed.
+     * @return Human-readable error message.
      */
-    @JsonProperty("error")
-    public Optional<TaxResultItemErrorError> getError() {
-        return error;
+    @JsonProperty("message")
+    public Optional<String> getMessage() {
+        return message;
     }
 
     @java.lang.Override
@@ -49,12 +49,12 @@ public final class TaxResultItemError {
     }
 
     private boolean equalTo(TaxResultItemError other) {
-        return error.equals(other.error);
+        return message.equals(other.message);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.error);
+        return Objects.hash(this.message);
     }
 
     @java.lang.Override
@@ -68,38 +68,38 @@ public final class TaxResultItemError {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
-        private Optional<TaxResultItemErrorError> error = Optional.empty();
+        private Optional<String> message = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
         public Builder from(TaxResultItemError other) {
-            error(other.getError());
+            message(other.getMessage());
             return this;
         }
 
         /**
-         * <p>Error payload when previewing the item failed.</p>
+         * <p>Human-readable error message.</p>
          */
-        @JsonSetter(value = "error", nulls = Nulls.SKIP)
-        public Builder error(Optional<TaxResultItemErrorError> error) {
-            this.error = error;
+        @JsonSetter(value = "message", nulls = Nulls.SKIP)
+        public Builder message(Optional<String> message) {
+            this.message = message;
             return this;
         }
 
-        public Builder error(TaxResultItemErrorError error) {
-            this.error = Optional.ofNullable(error);
+        public Builder message(String message) {
+            this.message = Optional.ofNullable(message);
             return this;
         }
 
         public TaxResultItemError build() {
-            return new TaxResultItemError(error, additionalProperties);
+            return new TaxResultItemError(message, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("error")) {
+            if (key.equalsIgnoreCase("message")) {
                 return;
             }
             this.additionalProperties.put(key, value);

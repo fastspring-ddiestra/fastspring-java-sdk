@@ -17,7 +17,7 @@ import io.github.fastspring_ddiestra.dfs.errors.InternalServerError;
 import io.github.fastspring_ddiestra.dfs.errors.TooManyRequestsError;
 import io.github.fastspring_ddiestra.dfs.errors.UnauthorizedError;
 import io.github.fastspring_ddiestra.dfs.resources.subscriptions.cancelsurvey.requests.RetrieveCancelSurveyRequest;
-import io.github.fastspring_ddiestra.dfs.resources.subscriptions.cancelsurvey.types.RetrieveCancelSurveyResponse;
+import io.github.fastspring_ddiestra.dfs.types.CancelSurveyResponse;
 import java.io.IOException;
 import okhttp3.Headers;
 import okhttp3.HttpUrl;
@@ -44,7 +44,7 @@ public class RawCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public DFSClientHttpResponse<RetrieveCancelSurveyResponse> retrieve(String subscriptionId) {
+    public DFSClientHttpResponse<CancelSurveyResponse> retrieve(String subscriptionId) {
         return retrieve(subscriptionId, RetrieveCancelSurveyRequest.builder().build());
     }
 
@@ -59,8 +59,7 @@ public class RawCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public DFSClientHttpResponse<RetrieveCancelSurveyResponse> retrieve(
-            String subscriptionId, RequestOptions requestOptions) {
+    public DFSClientHttpResponse<CancelSurveyResponse> retrieve(String subscriptionId, RequestOptions requestOptions) {
         return retrieve(subscriptionId, RetrieveCancelSurveyRequest.builder().build(), requestOptions);
     }
 
@@ -75,7 +74,7 @@ public class RawCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public DFSClientHttpResponse<RetrieveCancelSurveyResponse> retrieve(
+    public DFSClientHttpResponse<CancelSurveyResponse> retrieve(
             String subscriptionId, RetrieveCancelSurveyRequest request) {
         return retrieve(subscriptionId, request, null);
     }
@@ -91,7 +90,7 @@ public class RawCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public DFSClientHttpResponse<RetrieveCancelSurveyResponse> retrieve(
+    public DFSClientHttpResponse<CancelSurveyResponse> retrieve(
             String subscriptionId, RetrieveCancelSurveyRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
                 .newBuilder()
@@ -130,8 +129,7 @@ public class RawCancelSurveyClient {
             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
             if (response.isSuccessful()) {
                 return new DFSClientHttpResponse<>(
-                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, RetrieveCancelSurveyResponse.class),
-                        response);
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CancelSurveyResponse.class), response);
             }
             try {
                 switch (response.code()) {

@@ -17,7 +17,7 @@ import io.github.fastspring_ddiestra.dfs.errors.InternalServerError;
 import io.github.fastspring_ddiestra.dfs.errors.TooManyRequestsError;
 import io.github.fastspring_ddiestra.dfs.errors.UnauthorizedError;
 import io.github.fastspring_ddiestra.dfs.resources.subscriptions.cancelsurvey.requests.RetrieveCancelSurveyRequest;
-import io.github.fastspring_ddiestra.dfs.resources.subscriptions.cancelsurvey.types.RetrieveCancelSurveyResponse;
+import io.github.fastspring_ddiestra.dfs.types.CancelSurveyResponse;
 import java.io.IOException;
 import java.util.concurrent.CompletableFuture;
 import okhttp3.Call;
@@ -48,7 +48,7 @@ public class AsyncRawCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public CompletableFuture<DFSClientHttpResponse<RetrieveCancelSurveyResponse>> retrieve(String subscriptionId) {
+    public CompletableFuture<DFSClientHttpResponse<CancelSurveyResponse>> retrieve(String subscriptionId) {
         return retrieve(subscriptionId, RetrieveCancelSurveyRequest.builder().build());
     }
 
@@ -63,7 +63,7 @@ public class AsyncRawCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public CompletableFuture<DFSClientHttpResponse<RetrieveCancelSurveyResponse>> retrieve(
+    public CompletableFuture<DFSClientHttpResponse<CancelSurveyResponse>> retrieve(
             String subscriptionId, RequestOptions requestOptions) {
         return retrieve(subscriptionId, RetrieveCancelSurveyRequest.builder().build(), requestOptions);
     }
@@ -79,7 +79,7 @@ public class AsyncRawCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public CompletableFuture<DFSClientHttpResponse<RetrieveCancelSurveyResponse>> retrieve(
+    public CompletableFuture<DFSClientHttpResponse<CancelSurveyResponse>> retrieve(
             String subscriptionId, RetrieveCancelSurveyRequest request) {
         return retrieve(subscriptionId, request, null);
     }
@@ -95,7 +95,7 @@ public class AsyncRawCancelSurveyClient {
      * </li>
      * </ul>
      */
-    public CompletableFuture<DFSClientHttpResponse<RetrieveCancelSurveyResponse>> retrieve(
+    public CompletableFuture<DFSClientHttpResponse<CancelSurveyResponse>> retrieve(
             String subscriptionId, RetrieveCancelSurveyRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
                 .newBuilder()
@@ -129,7 +129,7 @@ public class AsyncRawCancelSurveyClient {
                                     requestOptions.getMaxRetries().get()))
                     .build();
         }
-        CompletableFuture<DFSClientHttpResponse<RetrieveCancelSurveyResponse>> future = new CompletableFuture<>();
+        CompletableFuture<DFSClientHttpResponse<CancelSurveyResponse>> future = new CompletableFuture<>();
         RetryInterceptor.AsyncCall okhttpCall = RetryInterceptor.newAsyncCall(client, okhttpRequest);
         okhttpCall.enqueue(new Callback() {
             @Override
@@ -138,8 +138,7 @@ public class AsyncRawCancelSurveyClient {
                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                     if (response.isSuccessful()) {
                         future.complete(new DFSClientHttpResponse<>(
-                                ObjectMappers.JSON_MAPPER.readValue(
-                                        responseBodyString, RetrieveCancelSurveyResponse.class),
+                                ObjectMappers.JSON_MAPPER.readValue(responseBodyString, CancelSurveyResponse.class),
                                 response));
                         return;
                     }
