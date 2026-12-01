@@ -12,7 +12,6 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import io.github.fastspring_ddiestra.dfs.core.ObjectMappers;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,33 +19,37 @@ import java.util.Objects;
 import java.util.Optional;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = CancelSurveyReasonsResponse.Builder.class)
-public final class CancelSurveyReasonsResponse {
+@JsonDeserialize(builder = CancelSurveyResponse.Builder.class)
+public final class CancelSurveyResponse {
     private final Optional<String> language;
 
     private final Optional<String> site;
 
-    private final Optional<CancelSurveyReasonsResponseSubscription> subscription;
+    private final Optional<CancelSurveyResponseSubscription> subscription;
 
-    private final List<CancelReason> reasons;
+    private final Optional<List<CancelReason>> reasons;
+
+    private final Optional<CancelSurveyRecord> cancelSurvey;
 
     private final Map<String, Object> additionalProperties;
 
-    private CancelSurveyReasonsResponse(
+    private CancelSurveyResponse(
             Optional<String> language,
             Optional<String> site,
-            Optional<CancelSurveyReasonsResponseSubscription> subscription,
-            List<CancelReason> reasons,
+            Optional<CancelSurveyResponseSubscription> subscription,
+            Optional<List<CancelReason>> reasons,
+            Optional<CancelSurveyRecord> cancelSurvey,
             Map<String, Object> additionalProperties) {
         this.language = language;
         this.site = site;
         this.subscription = subscription;
         this.reasons = reasons;
+        this.cancelSurvey = cancelSurvey;
         this.additionalProperties = additionalProperties;
     }
 
     /**
-     * @return Language code used for localized reason fields.
+     * @return Language code used for localized reason fields, or used when the cancel survey was submitted.
      */
     @JsonProperty("language")
     public Optional<String> getLanguage() {
@@ -65,22 +68,27 @@ public final class CancelSurveyReasonsResponse {
      * @return Subscription and product metadata.
      */
     @JsonProperty("subscription")
-    public Optional<CancelSurveyReasonsResponseSubscription> getSubscription() {
+    public Optional<CancelSurveyResponseSubscription> getSubscription() {
         return subscription;
     }
 
     /**
-     * @return List of cancel reasons configured for this subscription.
+     * @return List of cancel reasons configured for this subscription. Present only when the subscription is active.
      */
     @JsonProperty("reasons")
-    public List<CancelReason> getReasons() {
+    public Optional<List<CancelReason>> getReasons() {
         return reasons;
+    }
+
+    @JsonProperty("cancelSurvey")
+    public Optional<CancelSurveyRecord> getCancelSurvey() {
+        return cancelSurvey;
     }
 
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof CancelSurveyReasonsResponse && equalTo((CancelSurveyReasonsResponse) other);
+        return other instanceof CancelSurveyResponse && equalTo((CancelSurveyResponse) other);
     }
 
     @JsonAnyGetter
@@ -88,16 +96,17 @@ public final class CancelSurveyReasonsResponse {
         return this.additionalProperties;
     }
 
-    private boolean equalTo(CancelSurveyReasonsResponse other) {
+    private boolean equalTo(CancelSurveyResponse other) {
         return language.equals(other.language)
                 && site.equals(other.site)
                 && subscription.equals(other.subscription)
-                && reasons.equals(other.reasons);
+                && reasons.equals(other.reasons)
+                && cancelSurvey.equals(other.cancelSurvey);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.language, this.site, this.subscription, this.reasons);
+        return Objects.hash(this.language, this.site, this.subscription, this.reasons, this.cancelSurvey);
     }
 
     @java.lang.Override
@@ -115,24 +124,27 @@ public final class CancelSurveyReasonsResponse {
 
         private Optional<String> site = Optional.empty();
 
-        private Optional<CancelSurveyReasonsResponseSubscription> subscription = Optional.empty();
+        private Optional<CancelSurveyResponseSubscription> subscription = Optional.empty();
 
-        private List<CancelReason> reasons = new ArrayList<>();
+        private Optional<List<CancelReason>> reasons = Optional.empty();
+
+        private Optional<CancelSurveyRecord> cancelSurvey = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
-        public Builder from(CancelSurveyReasonsResponse other) {
+        public Builder from(CancelSurveyResponse other) {
             language(other.getLanguage());
             site(other.getSite());
             subscription(other.getSubscription());
             reasons(other.getReasons());
+            cancelSurvey(other.getCancelSurvey());
             return this;
         }
 
         /**
-         * <p>Language code used for localized reason fields.</p>
+         * <p>Language code used for localized reason fields, or used when the cancel survey was submitted.</p>
          */
         @JsonSetter(value = "language", nulls = Nulls.SKIP)
         public Builder language(Optional<String> language) {
@@ -163,42 +175,43 @@ public final class CancelSurveyReasonsResponse {
          * <p>Subscription and product metadata.</p>
          */
         @JsonSetter(value = "subscription", nulls = Nulls.SKIP)
-        public Builder subscription(Optional<CancelSurveyReasonsResponseSubscription> subscription) {
+        public Builder subscription(Optional<CancelSurveyResponseSubscription> subscription) {
             this.subscription = subscription;
             return this;
         }
 
-        public Builder subscription(CancelSurveyReasonsResponseSubscription subscription) {
+        public Builder subscription(CancelSurveyResponseSubscription subscription) {
             this.subscription = Optional.ofNullable(subscription);
             return this;
         }
 
         /**
-         * <p>List of cancel reasons configured for this subscription.</p>
+         * <p>List of cancel reasons configured for this subscription. Present only when the subscription is active.</p>
          */
         @JsonSetter(value = "reasons", nulls = Nulls.SKIP)
+        public Builder reasons(Optional<List<CancelReason>> reasons) {
+            this.reasons = reasons;
+            return this;
+        }
+
         public Builder reasons(List<CancelReason> reasons) {
-            this.reasons.clear();
-            if (reasons != null) {
-                this.reasons.addAll(reasons);
-            }
+            this.reasons = Optional.ofNullable(reasons);
             return this;
         }
 
-        public Builder addReasons(CancelReason reasons) {
-            this.reasons.add(reasons);
+        @JsonSetter(value = "cancelSurvey", nulls = Nulls.SKIP)
+        public Builder cancelSurvey(Optional<CancelSurveyRecord> cancelSurvey) {
+            this.cancelSurvey = cancelSurvey;
             return this;
         }
 
-        public Builder addAllReasons(List<CancelReason> reasons) {
-            if (reasons != null) {
-                this.reasons.addAll(reasons);
-            }
+        public Builder cancelSurvey(CancelSurveyRecord cancelSurvey) {
+            this.cancelSurvey = Optional.ofNullable(cancelSurvey);
             return this;
         }
 
-        public CancelSurveyReasonsResponse build() {
-            return new CancelSurveyReasonsResponse(language, site, subscription, reasons, additionalProperties);
+        public CancelSurveyResponse build() {
+            return new CancelSurveyResponse(language, site, subscription, reasons, cancelSurvey, additionalProperties);
         }
 
         @JsonAnySetter
@@ -206,7 +219,8 @@ public final class CancelSurveyReasonsResponse {
             if (key.equalsIgnoreCase("language")
                     || key.equalsIgnoreCase("site")
                     || key.equalsIgnoreCase("subscription")
-                    || key.equalsIgnoreCase("reasons")) {
+                    || key.equalsIgnoreCase("reasons")
+                    || key.equalsIgnoreCase("cancelSurvey")) {
                 return;
             }
             this.additionalProperties.put(key, value);

@@ -13,34 +13,34 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import io.github.fastspring_ddiestra.dfs.core.ObjectMappers;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = TaxResultItemErrorError.Builder.class)
-public final class TaxResultItemErrorError {
-    private final Optional<String> message;
+@JsonDeserialize(builder = CreateOrUpdateProductsResponse.Builder.class)
+public final class CreateOrUpdateProductsResponse {
+    private final Optional<List<CreateOrUpdateProductsResponseProductsItem>> products;
 
     private final Map<String, Object> additionalProperties;
 
-    private TaxResultItemErrorError(Optional<String> message, Map<String, Object> additionalProperties) {
-        this.message = message;
+    private CreateOrUpdateProductsResponse(
+            Optional<List<CreateOrUpdateProductsResponseProductsItem>> products,
+            Map<String, Object> additionalProperties) {
+        this.products = products;
         this.additionalProperties = additionalProperties;
     }
 
-    /**
-     * @return Human-readable error message.
-     */
-    @JsonProperty("message")
-    public Optional<String> getMessage() {
-        return message;
+    @JsonProperty("products")
+    public Optional<List<CreateOrUpdateProductsResponseProductsItem>> getProducts() {
+        return products;
     }
 
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof TaxResultItemErrorError && equalTo((TaxResultItemErrorError) other);
+        return other instanceof CreateOrUpdateProductsResponse && equalTo((CreateOrUpdateProductsResponse) other);
     }
 
     @JsonAnyGetter
@@ -48,13 +48,13 @@ public final class TaxResultItemErrorError {
         return this.additionalProperties;
     }
 
-    private boolean equalTo(TaxResultItemErrorError other) {
-        return message.equals(other.message);
+    private boolean equalTo(CreateOrUpdateProductsResponse other) {
+        return products.equals(other.products);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.message);
+        return Objects.hash(this.products);
     }
 
     @java.lang.Override
@@ -68,38 +68,35 @@ public final class TaxResultItemErrorError {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
-        private Optional<String> message = Optional.empty();
+        private Optional<List<CreateOrUpdateProductsResponseProductsItem>> products = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
-        public Builder from(TaxResultItemErrorError other) {
-            message(other.getMessage());
+        public Builder from(CreateOrUpdateProductsResponse other) {
+            products(other.getProducts());
             return this;
         }
 
-        /**
-         * <p>Human-readable error message.</p>
-         */
-        @JsonSetter(value = "message", nulls = Nulls.SKIP)
-        public Builder message(Optional<String> message) {
-            this.message = message;
+        @JsonSetter(value = "products", nulls = Nulls.SKIP)
+        public Builder products(Optional<List<CreateOrUpdateProductsResponseProductsItem>> products) {
+            this.products = products;
             return this;
         }
 
-        public Builder message(String message) {
-            this.message = Optional.ofNullable(message);
+        public Builder products(List<CreateOrUpdateProductsResponseProductsItem> products) {
+            this.products = Optional.ofNullable(products);
             return this;
         }
 
-        public TaxResultItemErrorError build() {
-            return new TaxResultItemErrorError(message, additionalProperties);
+        public CreateOrUpdateProductsResponse build() {
+            return new CreateOrUpdateProductsResponse(products, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("message")) {
+            if (key.equalsIgnoreCase("products")) {
                 return;
             }
             this.additionalProperties.put(key, value);

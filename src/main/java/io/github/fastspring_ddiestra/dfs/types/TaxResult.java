@@ -29,7 +29,7 @@ public final class TaxResult {
 
     private final Optional<Integer> totalGroupItems;
 
-    private final Optional<List<TaxResultItemsItem>> items;
+    private final Optional<List<TaxResultItem>> items;
 
     private final Map<String, Object> additionalProperties;
 
@@ -38,7 +38,7 @@ public final class TaxResult {
             Optional<String> currency,
             Optional<String> zip,
             Optional<Integer> totalGroupItems,
-            Optional<List<TaxResultItemsItem>> items,
+            Optional<List<TaxResultItem>> items,
             Map<String, Object> additionalProperties) {
         this.country = country;
         this.currency = currency;
@@ -84,7 +84,7 @@ public final class TaxResult {
      * @return One entry per requested item (aligned to the input order within the group).
      */
     @JsonProperty("items")
-    public Optional<List<TaxResultItemsItem>> getItems() {
+    public Optional<List<TaxResultItem>> getItems() {
         return items;
     }
 
@@ -131,7 +131,7 @@ public final class TaxResult {
 
         private Optional<Integer> totalGroupItems = Optional.empty();
 
-        private Optional<List<TaxResultItemsItem>> items = Optional.empty();
+        private Optional<List<TaxResultItem>> items = Optional.empty();
 
         private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -206,12 +206,12 @@ public final class TaxResult {
          * <p>One entry per requested item (aligned to the input order within the group).</p>
          */
         @JsonSetter(value = "items", nulls = Nulls.SKIP)
-        public Builder items(Optional<List<TaxResultItemsItem>> items) {
+        public Builder items(Optional<List<TaxResultItem>> items) {
             this.items = items;
             return this;
         }
 
-        public Builder items(List<TaxResultItemsItem> items) {
+        public Builder items(List<TaxResultItem> items) {
             this.items = Optional.ofNullable(items);
             return this;
         }

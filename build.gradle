@@ -1,13 +1,25 @@
+buildscript {
+    repositories {
+        gradlePluginPortal()
+    }
+    dependencies {
+        if (JavaVersion.current().isJava11Compatible()) {
+            classpath 'cl.franciscosolis:SonatypeCentralUpload:1.0.3'
+        }
+    }
+}
+
 plugins {
     id 'java-library'
     id 'maven-publish'
     id 'com.diffplug.spotless' version '6.11.0'
+    id 'signing'
 }
 
 repositories {
     mavenCentral()
     maven {
-        url 'https://s01.oss.sonatype.org/content/repositories/releases/'
+        url 'https://oss.sonatype.org/service/local/staging/deploy/maven2/'
     }
 }
 
@@ -21,9 +33,6 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter-params:5.8.2'
 }
 
-
-group = 'io.github.fastspring-ddiestra'
-version = '1.0.0'
 
 sourceCompatibility = 1.8
 targetCompatibility = 1.8
@@ -46,6 +55,27 @@ java {
 }
 
 
+group = 'io.github.fastspring-ddiestra'
+
+version = '2.0.0'
+
+jar {
+    dependsOn(":generatePomFileForMavenPublication")
+    archiveBaseName = "dfs-sdk"
+}
+
+sourcesJar {
+    archiveBaseName = "dfs-sdk"
+}
+
+javadocJar {
+    archiveBaseName = "dfs-sdk"
+}
+
+signing {
+    sign(publishing.publications)
+}
+
 test {
     useJUnitPlatform()
     testLogging {
@@ -53,3 +83,62 @@ test {
     }
 }
 
+publishing {
+    publications {
+        maven(MavenPublication) {
+            groupId = 'io.github.fastspring-ddiestra'
+            artifactId = 'dfs-sdk'
+            version = '2.0.0'
+            from components.java
+            pom {
+                name = 'fastspring'
+                description = 'The official SDK of fastspring'
+                url = 'https://buildwithfern.com'
+                licenses {
+                    license {
+                        name = 'APACHE-2.0'
+                    }
+                }
+                developers {
+                    developer {
+                        name = 'fastspring'
+                    }
+                }
+                scm {
+                    connection = 'scm:git:git://github.com/fastspring-ddiestra/fastspring-java-sdk.git'
+                    developerConnection = 'scm:git:git://github.com/fastspring-ddiestra/fastspring-java-sdk.git'
+                    url = 'https://github.com/fastspring-ddiestra/fastspring-java-sdk'
+                }
+            }
+        }
+    }
+}
+
+if (JavaVersion.current().isJava11Compatible()) {
+    apply plugin: 'cl.franciscosolis.sonatype-central-upload'
+
+    sonatypeCentralUpload {
+        username = "$System.env.MAVEN_USERNAME"
+        password = "$System.env.MAVEN_PASSWORD"
+
+        archives = files(
+            "$buildDir/libs/dfs-sdk-" + version + ".jar",
+            "$buildDir/libs/dfs-sdk-" + version + "-sources.jar",
+            "$buildDir/libs/dfs-sdk-" + version + "-javadoc.jar"
+        )
+
+        pom = file("$buildDir/publications/maven/pom-default.xml")
+        signingKey = "$System.env.MAVEN_SIGNATURE_SECRET_KEY"
+        signingKeyPassphrase = "$System.env.MAVEN_SIGNATURE_PASSWORD"
+    }
+
+    sonatypeCentralUpload.dependsOn build
+}
+
+signing {
+    def signingKeyId = "$System.env.MAVEN_SIGNATURE_KID"
+    def signingKey = "$System.env.MAVEN_SIGNATURE_SECRET_KEY"
+    def signingPassword = "$System.env.MAVEN_SIGNATURE_PASSWORD"
+    useInMemoryPgpKeys(signingKeyId, signingKey, signingPassword)
+    sign publishing.publications.maven
+}

@@ -27,16 +27,20 @@ public final class AddCodesSuccessResponse {
 
     private final Optional<AddCodesSuccessResponseResult> result;
 
+    private final Optional<String> error;
+
     private final Map<String, Object> additionalProperties;
 
     private AddCodesSuccessResponse(
             Optional<String> coupon,
             Optional<List<String>> codes,
             Optional<AddCodesSuccessResponseResult> result,
+            Optional<String> error,
             Map<String, Object> additionalProperties) {
         this.coupon = coupon;
         this.codes = codes;
         this.result = result;
+        this.error = error;
         this.additionalProperties = additionalProperties;
     }
 
@@ -69,11 +73,20 @@ public final class AddCodesSuccessResponse {
     }
 
     /**
-     * @return Indicates the operation succeeded.
+     * @return <code>success</code>, or <code>error</code> when the operation failed. These errors return <code>200 OK</code> with the
+     * reason in <code>error</code>: always check <code>result</code>.
      */
     @JsonProperty("result")
     public Optional<AddCodesSuccessResponseResult> getResult() {
         return result;
+    }
+
+    /**
+     * @return Why the operation failed. Present only when <code>result</code> is <code>error</code>.
+     */
+    @JsonProperty("error")
+    public Optional<String> getError() {
+        return error;
     }
 
     @java.lang.Override
@@ -88,12 +101,15 @@ public final class AddCodesSuccessResponse {
     }
 
     private boolean equalTo(AddCodesSuccessResponse other) {
-        return coupon.equals(other.coupon) && codes.equals(other.codes) && result.equals(other.result);
+        return coupon.equals(other.coupon)
+                && codes.equals(other.codes)
+                && result.equals(other.result)
+                && error.equals(other.error);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.coupon, this.codes, this.result);
+        return Objects.hash(this.coupon, this.codes, this.result, this.error);
     }
 
     @java.lang.Override
@@ -113,6 +129,8 @@ public final class AddCodesSuccessResponse {
 
         private Optional<AddCodesSuccessResponseResult> result = Optional.empty();
 
+        private Optional<String> error = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -121,6 +139,7 @@ public final class AddCodesSuccessResponse {
             coupon(other.getCoupon());
             codes(other.getCodes());
             result(other.getResult());
+            error(other.getError());
             return this;
         }
 
@@ -165,7 +184,8 @@ public final class AddCodesSuccessResponse {
         }
 
         /**
-         * <p>Indicates the operation succeeded.</p>
+         * <p><code>success</code>, or <code>error</code> when the operation failed. These errors return <code>200 OK</code> with the
+         * reason in <code>error</code>: always check <code>result</code>.</p>
          */
         @JsonSetter(value = "result", nulls = Nulls.SKIP)
         public Builder result(Optional<AddCodesSuccessResponseResult> result) {
@@ -178,13 +198,30 @@ public final class AddCodesSuccessResponse {
             return this;
         }
 
+        /**
+         * <p>Why the operation failed. Present only when <code>result</code> is <code>error</code>.</p>
+         */
+        @JsonSetter(value = "error", nulls = Nulls.SKIP)
+        public Builder error(Optional<String> error) {
+            this.error = error;
+            return this;
+        }
+
+        public Builder error(String error) {
+            this.error = Optional.ofNullable(error);
+            return this;
+        }
+
         public AddCodesSuccessResponse build() {
-            return new AddCodesSuccessResponse(coupon, codes, result, additionalProperties);
+            return new AddCodesSuccessResponse(coupon, codes, result, error, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("coupon") || key.equalsIgnoreCase("codes") || key.equalsIgnoreCase("result")) {
+            if (key.equalsIgnoreCase("coupon")
+                    || key.equalsIgnoreCase("codes")
+                    || key.equalsIgnoreCase("result")
+                    || key.equalsIgnoreCase("error")) {
                 return;
             }
             this.additionalProperties.put(key, value);

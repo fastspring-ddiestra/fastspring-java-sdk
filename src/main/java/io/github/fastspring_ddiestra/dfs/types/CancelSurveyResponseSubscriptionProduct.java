@@ -18,15 +18,15 @@ import java.util.Objects;
 import java.util.Optional;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = CancelSurveyReasonsResponseSubscriptionProduct.Builder.class)
-public final class CancelSurveyReasonsResponseSubscriptionProduct {
+@JsonDeserialize(builder = CancelSurveyResponseSubscriptionProduct.Builder.class)
+public final class CancelSurveyResponseSubscriptionProduct {
     private final Optional<String> path;
 
     private final Optional<String> displayName;
 
     private final Map<String, Object> additionalProperties;
 
-    private CancelSurveyReasonsResponseSubscriptionProduct(
+    private CancelSurveyResponseSubscriptionProduct(
             Optional<String> path, Optional<String> displayName, Map<String, Object> additionalProperties) {
         this.path = path;
         this.displayName = displayName;
@@ -52,8 +52,8 @@ public final class CancelSurveyReasonsResponseSubscriptionProduct {
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof CancelSurveyReasonsResponseSubscriptionProduct
-                && equalTo((CancelSurveyReasonsResponseSubscriptionProduct) other);
+        return other instanceof CancelSurveyResponseSubscriptionProduct
+                && equalTo((CancelSurveyResponseSubscriptionProduct) other);
     }
 
     @JsonAnyGetter
@@ -61,7 +61,7 @@ public final class CancelSurveyReasonsResponseSubscriptionProduct {
         return this.additionalProperties;
     }
 
-    private boolean equalTo(CancelSurveyReasonsResponseSubscriptionProduct other) {
+    private boolean equalTo(CancelSurveyResponseSubscriptionProduct other) {
         return path.equals(other.path) && displayName.equals(other.displayName);
     }
 
@@ -89,7 +89,7 @@ public final class CancelSurveyReasonsResponseSubscriptionProduct {
 
         private Builder() {}
 
-        public Builder from(CancelSurveyReasonsResponseSubscriptionProduct other) {
+        public Builder from(CancelSurveyResponseSubscriptionProduct other) {
             path(other.getPath());
             displayName(other.getDisplayName());
             return this;
@@ -123,8 +123,8 @@ public final class CancelSurveyReasonsResponseSubscriptionProduct {
             return this;
         }
 
-        public CancelSurveyReasonsResponseSubscriptionProduct build() {
-            return new CancelSurveyReasonsResponseSubscriptionProduct(path, displayName, additionalProperties);
+        public CancelSurveyResponseSubscriptionProduct build() {
+            return new CancelSurveyResponseSubscriptionProduct(path, displayName, additionalProperties);
         }
 
         @JsonAnySetter

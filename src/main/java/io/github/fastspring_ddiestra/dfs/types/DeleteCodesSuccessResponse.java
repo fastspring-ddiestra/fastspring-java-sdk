@@ -29,6 +29,8 @@ public final class DeleteCodesSuccessResponse {
 
     private final Optional<DeleteCodesSuccessResponseResult> result;
 
+    private final Optional<String> error;
+
     private final Map<String, Object> additionalProperties;
 
     private DeleteCodesSuccessResponse(
@@ -36,11 +38,13 @@ public final class DeleteCodesSuccessResponse {
             Optional<List<String>> codesDeleted,
             Optional<String> action,
             Optional<DeleteCodesSuccessResponseResult> result,
+            Optional<String> error,
             Map<String, Object> additionalProperties) {
         this.coupon = coupon;
         this.codesDeleted = codesDeleted;
         this.action = action;
         this.result = result;
+        this.error = error;
         this.additionalProperties = additionalProperties;
     }
 
@@ -69,11 +73,20 @@ public final class DeleteCodesSuccessResponse {
     }
 
     /**
-     * @return Indicates the operation succeeded.
+     * @return <code>success</code>, or <code>error</code> when the operation failed. These errors return <code>200 OK</code> with the
+     * reason in <code>error</code>: always check <code>result</code>.
      */
     @JsonProperty("result")
     public Optional<DeleteCodesSuccessResponseResult> getResult() {
         return result;
+    }
+
+    /**
+     * @return Why the operation failed. Present only when <code>result</code> is <code>error</code>.
+     */
+    @JsonProperty("error")
+    public Optional<String> getError() {
+        return error;
     }
 
     @java.lang.Override
@@ -91,12 +104,13 @@ public final class DeleteCodesSuccessResponse {
         return coupon.equals(other.coupon)
                 && codesDeleted.equals(other.codesDeleted)
                 && action.equals(other.action)
-                && result.equals(other.result);
+                && result.equals(other.result)
+                && error.equals(other.error);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.coupon, this.codesDeleted, this.action, this.result);
+        return Objects.hash(this.coupon, this.codesDeleted, this.action, this.result, this.error);
     }
 
     @java.lang.Override
@@ -118,6 +132,8 @@ public final class DeleteCodesSuccessResponse {
 
         private Optional<DeleteCodesSuccessResponseResult> result = Optional.empty();
 
+        private Optional<String> error = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
@@ -127,6 +143,7 @@ public final class DeleteCodesSuccessResponse {
             codesDeleted(other.getCodesDeleted());
             action(other.getAction());
             result(other.getResult());
+            error(other.getError());
             return this;
         }
 
@@ -173,7 +190,8 @@ public final class DeleteCodesSuccessResponse {
         }
 
         /**
-         * <p>Indicates the operation succeeded.</p>
+         * <p><code>success</code>, or <code>error</code> when the operation failed. These errors return <code>200 OK</code> with the
+         * reason in <code>error</code>: always check <code>result</code>.</p>
          */
         @JsonSetter(value = "result", nulls = Nulls.SKIP)
         public Builder result(Optional<DeleteCodesSuccessResponseResult> result) {
@@ -186,8 +204,22 @@ public final class DeleteCodesSuccessResponse {
             return this;
         }
 
+        /**
+         * <p>Why the operation failed. Present only when <code>result</code> is <code>error</code>.</p>
+         */
+        @JsonSetter(value = "error", nulls = Nulls.SKIP)
+        public Builder error(Optional<String> error) {
+            this.error = error;
+            return this;
+        }
+
+        public Builder error(String error) {
+            this.error = Optional.ofNullable(error);
+            return this;
+        }
+
         public DeleteCodesSuccessResponse build() {
-            return new DeleteCodesSuccessResponse(coupon, codesDeleted, action, result, additionalProperties);
+            return new DeleteCodesSuccessResponse(coupon, codesDeleted, action, result, error, additionalProperties);
         }
 
         @JsonAnySetter
@@ -195,7 +227,8 @@ public final class DeleteCodesSuccessResponse {
             if (key.equalsIgnoreCase("coupon")
                     || key.equalsIgnoreCase("codes deleted")
                     || key.equalsIgnoreCase("action")
-                    || key.equalsIgnoreCase("result")) {
+                    || key.equalsIgnoreCase("result")
+                    || key.equalsIgnoreCase("error")) {
                 return;
             }
             this.additionalProperties.put(key, value);

@@ -18,11 +18,13 @@ import java.util.Objects;
 import java.util.Optional;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = UpdateProductsResponseProductsItem.Builder.class)
-public final class UpdateProductsResponseProductsItem {
+@JsonDeserialize(builder = CreateOrUpdateProductsResponseProductsItem.Builder.class)
+public final class CreateOrUpdateProductsResponseProductsItem {
     private final Optional<String> product;
 
     private final Optional<String> action;
+
+    private final Optional<String> createdId;
 
     private final Optional<String> updatedId;
 
@@ -30,14 +32,16 @@ public final class UpdateProductsResponseProductsItem {
 
     private final Map<String, Object> additionalProperties;
 
-    private UpdateProductsResponseProductsItem(
+    private CreateOrUpdateProductsResponseProductsItem(
             Optional<String> product,
             Optional<String> action,
+            Optional<String> createdId,
             Optional<String> updatedId,
             Optional<String> result,
             Map<String, Object> additionalProperties) {
         this.product = product;
         this.action = action;
+        this.createdId = createdId;
         this.updatedId = updatedId;
         this.result = result;
         this.additionalProperties = additionalProperties;
@@ -52,7 +56,7 @@ public final class UpdateProductsResponseProductsItem {
     }
 
     /**
-     * @return The action performed on the product.
+     * @return The action performed on the product, <code>product.create</code> or <code>product.update</code>.
      */
     @JsonProperty("action")
     public Optional<String> getAction() {
@@ -60,7 +64,15 @@ public final class UpdateProductsResponseProductsItem {
     }
 
     /**
-     * @return The unique identifier for the updated product.
+     * @return The unique identifier of the product. Present when <code>action</code> is <code>product.create</code>.
+     */
+    @JsonProperty("created.id")
+    public Optional<String> getCreatedId() {
+        return createdId;
+    }
+
+    /**
+     * @return The unique identifier of the product. Present when <code>action</code> is <code>product.update</code>.
      */
     @JsonProperty("updated.id")
     public Optional<String> getUpdatedId() {
@@ -78,8 +90,8 @@ public final class UpdateProductsResponseProductsItem {
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof UpdateProductsResponseProductsItem
-                && equalTo((UpdateProductsResponseProductsItem) other);
+        return other instanceof CreateOrUpdateProductsResponseProductsItem
+                && equalTo((CreateOrUpdateProductsResponseProductsItem) other);
     }
 
     @JsonAnyGetter
@@ -87,16 +99,17 @@ public final class UpdateProductsResponseProductsItem {
         return this.additionalProperties;
     }
 
-    private boolean equalTo(UpdateProductsResponseProductsItem other) {
+    private boolean equalTo(CreateOrUpdateProductsResponseProductsItem other) {
         return product.equals(other.product)
                 && action.equals(other.action)
+                && createdId.equals(other.createdId)
                 && updatedId.equals(other.updatedId)
                 && result.equals(other.result);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.product, this.action, this.updatedId, this.result);
+        return Objects.hash(this.product, this.action, this.createdId, this.updatedId, this.result);
     }
 
     @java.lang.Override
@@ -114,6 +127,8 @@ public final class UpdateProductsResponseProductsItem {
 
         private Optional<String> action = Optional.empty();
 
+        private Optional<String> createdId = Optional.empty();
+
         private Optional<String> updatedId = Optional.empty();
 
         private Optional<String> result = Optional.empty();
@@ -122,9 +137,10 @@ public final class UpdateProductsResponseProductsItem {
 
         private Builder() {}
 
-        public Builder from(UpdateProductsResponseProductsItem other) {
+        public Builder from(CreateOrUpdateProductsResponseProductsItem other) {
             product(other.getProduct());
             action(other.getAction());
+            createdId(other.getCreatedId());
             updatedId(other.getUpdatedId());
             result(other.getResult());
             return this;
@@ -145,7 +161,7 @@ public final class UpdateProductsResponseProductsItem {
         }
 
         /**
-         * <p>The action performed on the product.</p>
+         * <p>The action performed on the product, <code>product.create</code> or <code>product.update</code>.</p>
          */
         @JsonSetter(value = "action", nulls = Nulls.SKIP)
         public Builder action(Optional<String> action) {
@@ -159,7 +175,21 @@ public final class UpdateProductsResponseProductsItem {
         }
 
         /**
-         * <p>The unique identifier for the updated product.</p>
+         * <p>The unique identifier of the product. Present when <code>action</code> is <code>product.create</code>.</p>
+         */
+        @JsonSetter(value = "created.id", nulls = Nulls.SKIP)
+        public Builder createdId(Optional<String> createdId) {
+            this.createdId = createdId;
+            return this;
+        }
+
+        public Builder createdId(String createdId) {
+            this.createdId = Optional.ofNullable(createdId);
+            return this;
+        }
+
+        /**
+         * <p>The unique identifier of the product. Present when <code>action</code> is <code>product.update</code>.</p>
          */
         @JsonSetter(value = "updated.id", nulls = Nulls.SKIP)
         public Builder updatedId(Optional<String> updatedId) {
@@ -186,14 +216,16 @@ public final class UpdateProductsResponseProductsItem {
             return this;
         }
 
-        public UpdateProductsResponseProductsItem build() {
-            return new UpdateProductsResponseProductsItem(product, action, updatedId, result, additionalProperties);
+        public CreateOrUpdateProductsResponseProductsItem build() {
+            return new CreateOrUpdateProductsResponseProductsItem(
+                    product, action, createdId, updatedId, result, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("product")
                     || key.equalsIgnoreCase("action")
+                    || key.equalsIgnoreCase("created.id")
                     || key.equalsIgnoreCase("updated.id")
                     || key.equalsIgnoreCase("result")) {
                 return;

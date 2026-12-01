@@ -18,8 +18,8 @@ import java.util.Objects;
 import java.util.Optional;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
-@JsonDeserialize(builder = TaxResultItemSuccess.Builder.class)
-public final class TaxResultItemSuccess {
+@JsonDeserialize(builder = TaxResultItem.Builder.class)
+public final class TaxResultItem {
     private final Optional<String> productPath;
 
     private final Optional<Double> listPrice;
@@ -30,20 +30,24 @@ public final class TaxResultItemSuccess {
 
     private final Optional<ProductTotal> productTotal;
 
+    private final Optional<TaxResultItemError> error;
+
     private final Map<String, Object> additionalProperties;
 
-    private TaxResultItemSuccess(
+    private TaxResultItem(
             Optional<String> productPath,
             Optional<Double> listPrice,
             Optional<String> listPriceDisplay,
             Optional<TaxDetail> tax,
             Optional<ProductTotal> productTotal,
+            Optional<TaxResultItemError> error,
             Map<String, Object> additionalProperties) {
         this.productPath = productPath;
         this.listPrice = listPrice;
         this.listPriceDisplay = listPriceDisplay;
         this.tax = tax;
         this.productTotal = productTotal;
+        this.error = error;
         this.additionalProperties = additionalProperties;
     }
 
@@ -81,10 +85,18 @@ public final class TaxResultItemSuccess {
         return productTotal;
     }
 
+    /**
+     * @return Error payload when previewing the item failed. Present only on items that could not be evaluated.
+     */
+    @JsonProperty("error")
+    public Optional<TaxResultItemError> getError() {
+        return error;
+    }
+
     @java.lang.Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        return other instanceof TaxResultItemSuccess && equalTo((TaxResultItemSuccess) other);
+        return other instanceof TaxResultItem && equalTo((TaxResultItem) other);
     }
 
     @JsonAnyGetter
@@ -92,17 +104,19 @@ public final class TaxResultItemSuccess {
         return this.additionalProperties;
     }
 
-    private boolean equalTo(TaxResultItemSuccess other) {
+    private boolean equalTo(TaxResultItem other) {
         return productPath.equals(other.productPath)
                 && listPrice.equals(other.listPrice)
                 && listPriceDisplay.equals(other.listPriceDisplay)
                 && tax.equals(other.tax)
-                && productTotal.equals(other.productTotal);
+                && productTotal.equals(other.productTotal)
+                && error.equals(other.error);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.productPath, this.listPrice, this.listPriceDisplay, this.tax, this.productTotal);
+        return Objects.hash(
+                this.productPath, this.listPrice, this.listPriceDisplay, this.tax, this.productTotal, this.error);
     }
 
     @java.lang.Override
@@ -126,16 +140,19 @@ public final class TaxResultItemSuccess {
 
         private Optional<ProductTotal> productTotal = Optional.empty();
 
+        private Optional<TaxResultItemError> error = Optional.empty();
+
         private Map<String, Object> additionalProperties = new HashMap<>();
 
         private Builder() {}
 
-        public Builder from(TaxResultItemSuccess other) {
+        public Builder from(TaxResultItem other) {
             productPath(other.getProductPath());
             listPrice(other.getListPrice());
             listPriceDisplay(other.getListPriceDisplay());
             tax(other.getTax());
             productTotal(other.getProductTotal());
+            error(other.getError());
             return this;
         }
 
@@ -203,9 +220,23 @@ public final class TaxResultItemSuccess {
             return this;
         }
 
-        public TaxResultItemSuccess build() {
-            return new TaxResultItemSuccess(
-                    productPath, listPrice, listPriceDisplay, tax, productTotal, additionalProperties);
+        /**
+         * <p>Error payload when previewing the item failed. Present only on items that could not be evaluated.</p>
+         */
+        @JsonSetter(value = "error", nulls = Nulls.SKIP)
+        public Builder error(Optional<TaxResultItemError> error) {
+            this.error = error;
+            return this;
+        }
+
+        public Builder error(TaxResultItemError error) {
+            this.error = Optional.ofNullable(error);
+            return this;
+        }
+
+        public TaxResultItem build() {
+            return new TaxResultItem(
+                    productPath, listPrice, listPriceDisplay, tax, productTotal, error, additionalProperties);
         }
 
         @JsonAnySetter
@@ -214,7 +245,8 @@ public final class TaxResultItemSuccess {
                     || key.equalsIgnoreCase("listPrice")
                     || key.equalsIgnoreCase("listPriceDisplay")
                     || key.equalsIgnoreCase("tax")
-                    || key.equalsIgnoreCase("productTotal")) {
+                    || key.equalsIgnoreCase("productTotal")
+                    || key.equalsIgnoreCase("error")) {
                 return;
             }
             this.additionalProperties.put(key, value);
